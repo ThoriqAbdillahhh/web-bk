@@ -64,3 +64,20 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Initial admin account
+
+Before running `php artisan db:seed`, set these values in your local `.env`:
+
+- `ADMIN_INITIAL_EMAIL`: email for the single initial admin account.
+- `ADMIN_INITIAL_PASSWORD`: at least 16 characters, with uppercase and lowercase letters, a number, and a symbol.
+
+The seeder creates or updates one admin account and the application roles. Other users and classes are created through the admin interface. Password values are never intentionally printed or stored in the repository. If one admin already exists, the seeder updates that account's email and password from the environment rather than creating a second admin; it stops if multiple admins exist or the configured email belongs to a non-admin account.
+
+After setting these values, clear any cached configuration, run migrations, and seed only after confirming the configured database is the intended target:
+
+```sh
+php artisan config:clear
+php artisan migrate
+php artisan db:seed
+```

@@ -10,6 +10,10 @@
     </x-slot>
 
     <div class="max-w-6xl mx-auto mt-4 space-y-6">
+        @if (session('success'))
+            <div class="rounded-xl border border-[#cce7dc] bg-[#e8f5ee] px-4 py-3 text-sm font-medium text-[#27685e]">{{ session('success') }}</div>
+        @endif
+
         
         {{-- Baris Atas: Form & Ilustrasi --}}
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
@@ -18,13 +22,14 @@
             <div class="rounded-2xl border border-[#e2e9e3] bg-white p-5 shadow-[0_2px_10px_rgba(27,71,65,0.03)] sm:p-8">
                 <h3 class="mb-5 text-lg font-bold text-[#174846]">Ajukan konsultasi</h3>
                 
-                <form action="#" method="POST" class="space-y-5">
+                <form action="{{ route('siswa.consultations.store') }}" method="POST" class="space-y-5">
                     @csrf
                     <div>
                         <label for="topic" class="mb-2 block text-sm font-semibold text-[#315d5d]">Topik yang ingin dibicarakan</label>
                         <textarea id="topic" name="topic" rows="4" required
                             class="w-full rounded-xl border-[#d7e2dc] bg-[#f7f8f4] text-sm shadow-sm focus:border-[#168b82] focus:ring-[#168b82] placeholder-[#91a09e]"
-                            placeholder="Apa yang ingin kamu ceritakan?"></textarea>
+                            placeholder="Apa yang ingin kamu ceritakan?">{{ old('topic') }}</textarea>
+                        @error('topic') <p class="mt-2 text-xs text-red-600">{{ $message }}</p> @enderror
                         <p class="mt-2 text-xs text-[#718a89]">Permintaan ini hanya bisa dilihat oleh guru BK.</p>
                     </div>
                     
@@ -58,27 +63,22 @@
             </div>
             
             <div class="divide-y divide-stone-100">
-                {{-- Item Riwayat 1 --}}
-                <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-stone-50 transition-colors">
-                    <div>
-                        <p class="font-semibold text-stone-900 text-base">saya ingin membicarakan tentang perkuliahan</p>
-                        <p class="text-sm text-stone-500 mt-1">22 Nov 2026</p>
+                @forelse ($consultations as $consultation)
+                    <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-stone-50 transition-colors">
+                        <div>
+                            <p class="font-semibold text-stone-900 text-base">{{ $consultation->topic }}</p>
+                            <p class="text-sm text-stone-500 mt-1">{{ $consultation->created_at->translatedFormat('d F Y') }}</p>
+                        </div>
+                        <span class="inline-flex items-center px-3 py-1.5 rounded-md text-xs font-bold bg-[#e8f2ed] text-[#315e5a] border border-[#dcebe3] shrink-0">
+                            Status: {{ ucfirst($consultation->status) }}
+                        </span>
                     </div>
-                    <span class="inline-flex items-center px-3 py-1.5 rounded-md text-xs font-bold bg-[#fef9c3] text-[#a16207] border border-[#fef08a] shrink-0">
-                        Menunggu
-                    </span>
-                </div>
-
-                {{-- Item Riwayat 2 (Contoh Status Selesai) --}}
-                <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-stone-50 transition-colors">
-                    <div>
-                        <p class="font-semibold text-stone-900 text-base">Masalah pertemanan di kelas</p>
-                        <p class="text-sm text-stone-500 mt-1">10 Nov 2026</p>
+                @empty
+                    <div class="p-8 text-center">
+                        <p class="text-sm font-semibold text-[#476866]">Belum ada permintaan konsultasi.</p>
+                        <p class="mt-1 text-xs text-[#718888]">Permintaan yang kamu ajukan akan muncul di sini.</p>
                     </div>
-                    <span class="inline-flex items-center px-3 py-1.5 rounded-md text-xs font-bold bg-[#dcfce7] text-[#166534] border border-[#bbf7d0] shrink-0">
-                        Selesai
-                    </span>
-                </div>
+                @endforelse
             </div>
         </div>
 

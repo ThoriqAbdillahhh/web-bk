@@ -48,18 +48,22 @@ class User extends Authenticatable
     ];
 
     public function classroom()
-{
-    return $this->belongsTo(Classroom::class);
-}
+    {
+        return $this->belongsTo(Classroom::class);
+    }
 
-public function journals()
-{
-    return $this->hasMany(Journal::class);
-}
+    public function teachingClassroom()
+    {
+        return $this->hasOne(Classroom::class, 'teacher_id');
+    }
 
-public function consultations()
-{
-    return $this->hasMany(Consultation::class);
-}
+    public function journals()
+    {
+        return $this->hasMany(Journal::class);
+    }
 
+    public function consultations()
+    {
+        return $this->hasMany(Consultation::class);
+    }
 }

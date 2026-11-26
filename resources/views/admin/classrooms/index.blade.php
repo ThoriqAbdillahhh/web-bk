@@ -27,7 +27,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-stone-900">{{ $c->name }}</h4>
-                                <p class="text-sm text-stone-500">{{ $c->users_count }} Siswa terdaftar</p>
+                                <p class="text-sm text-stone-500">{{ $c->teacher?->name ?? 'Guru belum ditetapkan' }} · {{ $c->users_count }} siswa</p>
                             </div>
                         </div>
                         

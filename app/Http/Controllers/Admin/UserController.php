@@ -16,7 +16,7 @@ class UserController extends Controller
         $roles = in_array($filter, ['siswa', 'guru']) ? [$filter] : ['siswa', 'guru'];
 
         $users = User::role($roles)
-            ->with(['classroom', 'roles'])
+            ->with(['classroom', 'teachingClassroom', 'roles'])
             ->orderBy('name')
             ->paginate(10)
             ->withQueryString();
@@ -91,6 +91,9 @@ class UserController extends Controller
 
         $user->save();
         $user->syncRoles([$data['role']]);
+        if ($data['role'] !== 'guru') {
+            $user->teachingClassroom()->update(['teacher_id' => null]);
+        }
 
         return redirect()->route('admin.users.index', array_filter([
     'role' => $request->input('back_role'),

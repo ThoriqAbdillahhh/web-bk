@@ -24,7 +24,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 });
 
 Route::middleware(['auth', 'role:guru'])->prefix('guru')->name('guru.')->group(function () {
-    Route::view('/', 'guru.dashboard')->name('dashboard');
+    Route::get('/', [\App\Http\Controllers\Guru\DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('jurnal', [\App\Http\Controllers\Guru\JournalController::class, 'index'])->name('journals.index');
     Route::get('jurnal/{journal}', [\App\Http\Controllers\Guru\JournalController::class, 'show'])->name('journals.show');
@@ -35,7 +35,7 @@ Route::middleware(['auth', 'role:guru'])->prefix('guru')->name('guru.')->group(f
 });
 
 Route::middleware(['auth', 'role:siswa'])->prefix('siswa')->name('siswa.')->group(function () {
-    Route::view('/', 'siswa.dashboard')->name('dashboard');
+    Route::get('/', [\App\Http\Controllers\Siswa\DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('profil', [\App\Http\Controllers\Siswa\ProfileController::class, 'edit'])->name('profile.edit');
     Route::match(['PUT', 'PATCH'], 'profil', [\App\Http\Controllers\Siswa\ProfileController::class, 'update'])->name('profile.update');

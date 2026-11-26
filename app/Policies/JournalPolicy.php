@@ -14,7 +14,9 @@ class JournalPolicy
 
     public function review(User $user, Journal $journal): bool
     {
-    return $user->hasRole('guru') && $journal->is_shared;
+        return $user->hasRole('guru')
+            && $journal->is_shared
+            && $user->teachingClassroom?->id === $journal->user?->classroom_id;
     }
 
 }

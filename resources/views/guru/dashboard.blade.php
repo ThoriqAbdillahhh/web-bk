@@ -20,8 +20,10 @@
                 <x-leaf-decoration class="w-full h-full" />
             </div>
             <div class="p-6 sm:p-8 relative z-10">
-                <h3 class="text-xl font-bold text-stone-900">Selamat datang, Bapak/Ibu Guru.</h3>
-                <p class="text-sm text-stone-600 mt-1 max-w-md">Terima kasih telah menjadi pendengar yang baik untuk para siswa hari ini.</p>
+                <h3 class="text-xl font-bold text-stone-900">Selamat datang, {{ Auth::user()->nickname ?: Auth::user()->name }}.</h3>
+                <p class="text-sm text-stone-600 mt-1 max-w-md">
+                    {{ $classroom ? 'Kelas pendampinganmu: ' . $classroom->name . '.' : 'Kelas pendampingan belum ditetapkan. Hubungi admin untuk mengaturnya.' }}
+                </p>
             </div>
         </div>
 
@@ -32,8 +34,8 @@
                     <x-icon name="jurnal" class="h-6 w-6" />
                 </div>
                 <div>
-                    <p class="text-sm font-medium text-stone-500">Jurnal Belum Dibaca</p>
-                    <p class="text-2xl font-bold text-stone-900 mt-0.5">5 <span class="text-sm font-normal text-stone-500">jurnal</span></p>
+                    <p class="text-sm font-medium text-stone-500">Jurnal dibagikan belum direspons</p>
+                    <p class="text-2xl font-bold text-stone-900 mt-0.5">{{ $unreadJournalCount }} <span class="text-sm font-normal text-stone-500">jurnal</span></p>
                 </div>
             </div>
 
@@ -42,8 +44,8 @@
                     <x-icon name="konsultasi" class="h-6 w-6" />
                 </div>
                 <div>
-                    <p class="text-sm font-medium text-stone-500">Jadwal Konsultasi Hari Ini</p>
-                    <p class="text-2xl font-bold text-stone-900 mt-0.5">2 <span class="text-sm font-normal text-stone-500">siswa</span></p>
+                    <p class="text-sm font-medium text-stone-500">Permintaan konsultasi menunggu</p>
+                    <p class="text-2xl font-bold text-stone-900 mt-0.5">{{ $pendingConsultationCount }} <span class="text-sm font-normal text-stone-500">permintaan</span></p>
                 </div>
             </div>
         </div>

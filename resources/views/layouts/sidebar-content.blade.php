@@ -76,6 +76,9 @@
             <div class="min-w-0">
                 <p class="truncate text-xs font-bold text-[#173f40]">{{ $user->name }}</p>
                 <p class="text-[11px] capitalize text-[#789091]">{{ $role === 'guru' ? 'Guru BK' : $role }}</p>
+                @if (\Illuminate\Support\Str::endsWith($user->email, '@dummy.test'))
+                    <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#a16207]">Akun demo</p>
+                @endif
             </div>
         </div>
 

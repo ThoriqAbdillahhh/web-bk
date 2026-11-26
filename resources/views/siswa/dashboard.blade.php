@@ -48,7 +48,7 @@
                 </div>
                 <div>
                     <p class="text-xs font-semibold text-[#688181]">Jurnal minggu ini</p>
-                    <p class="mt-0.5 text-2xl font-bold text-[#174846]">3 <span class="text-sm font-medium text-[#668080]">entri</span></p>
+                    <p class="mt-0.5 text-2xl font-bold text-[#174846]">{{ $journalCount }} <span class="text-sm font-medium text-[#668080]">entri minggu ini</span></p>
                     <p class="mt-0.5 text-xs text-[#829493]">Ruang untuk setiap ceritamu</p>
                 </div>
             </div>
@@ -59,8 +59,8 @@
                     </div>
                     <div>
                         <p class="text-xs font-semibold text-[#688181]">Status konsultasi</p>
-                        <p class="mt-0.5 text-base font-bold text-[#174846]">Belum ada jadwal</p>
-                        <p class="mt-1 text-xs text-[#829493]">Kamu bisa menghubungi guru BK saat siap.</p>
+                        <p class="mt-0.5 text-base font-bold text-[#174846]">{{ $latestConsultation ? ucfirst($latestConsultation->status) : 'Belum ada permintaan' }}</p>
+                        <p class="mt-1 text-xs text-[#829493]">{{ $latestConsultation ? 'Status permintaan konsultasi terakhirmu.' : 'Kamu bisa menghubungi guru BK saat siap.' }}</p>
                     </div>
                 </div>
                 <a href="{{ route('siswa.consultations.index') }}" class="shrink-0 text-xs font-semibold text-[#11877e] hover:text-[#075e59]">Lihat <span aria-hidden="true">→</span></a>
@@ -74,22 +74,24 @@
                     <a href="{{ route('siswa.journals.index') }}" class="text-xs font-semibold text-[#11877e] hover:text-[#075e59]">Lihat semua <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="divide-y divide-[#edf0ec]">
-                    <article class="flex gap-4 p-4 sm:px-5">
-                        <div class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-[#eaf4f0] text-[#275856]"><span class="text-sm font-bold">26</span><span class="text-[10px]">Nov</span></div>
-                        <div class="min-w-0">
-                            <h3 class="text-sm font-bold text-[#214b4b]">Perasaan hari ini</h3>
-                            <p class="mt-1 line-clamp-2 text-xs leading-5 text-[#718888]">Hari ini aku merasa cukup senang karena nilai ulanganku bagus...</p>
-                            <p class="mt-1 text-[11px] text-[#91a09e]">Hari ini · 10.30</p>
+                    @forelse ($latestJournals as $journal)
+                        <article class="flex gap-4 p-4 sm:px-5">
+                            <div class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-[#eaf4f0] text-[#275856]">
+                                <span class="text-sm font-bold">{{ $journal->created_at->format('d') }}</span>
+                                <span class="text-[10px]">{{ $journal->created_at->translatedFormat('M') }}</span>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-bold text-[#214b4b]">Jurnal minggu ke-{{ $journal->week_no }}</h3>
+                                <p class="mt-1 line-clamp-2 text-xs leading-5 text-[#718888]">{{ $journal->q1 }}</p>
+                                <p class="mt-1 text-[11px] text-[#91a09e]">{{ $journal->created_at->translatedFormat('d F Y, H:i') }}</p>
+                            </div>
+                        </article>
+                    @empty
+                        <div class="px-5 py-8 text-center">
+                            <p class="text-sm font-semibold text-[#476866]">Belum ada jurnal.</p>
+                            <a href="{{ route('siswa.journals.create') }}" class="mt-2 inline-flex text-xs font-semibold text-[#168b82] hover:text-[#075e59]">Tulis jurnal pertamamu</a>
                         </div>
-                    </article>
-                    <article class="flex gap-4 p-4 sm:px-5">
-                        <div class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-[#eaf4f0] text-[#275856]"><span class="text-sm font-bold">25</span><span class="text-[10px]">Nov</span></div>
-                        <div class="min-w-0">
-                            <h3 class="text-sm font-bold text-[#214b4b]">Rencana besok</h3>
-                            <p class="mt-1 line-clamp-2 text-xs leading-5 text-[#718888]">Besok mau mulai belajar lebih awal untuk persiapan ujian...</p>
-                            <p class="mt-1 text-[11px] text-[#91a09e]">Kemarin · 19.15</p>
-                        </div>
-                    </article>
+                    @endforelse
                 </div>
             </div>
             <aside class="relative flex min-h-48 flex-col justify-center overflow-hidden rounded-xl border border-[#f0e7c9] bg-[#fff7df] p-6">

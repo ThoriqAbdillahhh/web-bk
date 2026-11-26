@@ -33,7 +33,7 @@
                 </div>
                 <div>
                     <p class="text-sm font-medium text-stone-500">Total Siswa</p>
-                    <p class="text-2xl font-bold text-stone-900 mt-0.5">124</p>
+                    <p class="text-2xl font-bold text-stone-900 mt-0.5">{{ $totalSiswa }}</p>
                 </div>
             </div>
 
@@ -43,7 +43,7 @@
                 </div>
                 <div>
                     <p class="text-sm font-medium text-stone-500">Total Guru BK</p>
-                    <p class="text-2xl font-bold text-stone-900 mt-0.5">8</p>
+                    <p class="text-2xl font-bold text-stone-900 mt-0.5">{{ $totalGuru }}</p>
                 </div>
             </div>
 
@@ -53,7 +53,7 @@
                 </div>
                 <div>
                     <p class="text-sm font-medium text-stone-500">Total Kelas</p>
-                    <p class="text-2xl font-bold text-stone-900 mt-0.5">12</p>
+                    <p class="text-2xl font-bold text-stone-900 mt-0.5">{{ $totalKelas }}</p>
                 </div>
             </div>
         </div>

@@ -9,9 +9,11 @@ use Illuminate\Http\Request;
 
 class JournalController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $classroomId = $request->user()->teachingClassroom()->value('id');
         $journals = Journal::where('is_shared', true)
+            ->whereHas('user', fn ($query) => $query->where('classroom_id', $classroomId ?? 0))
             ->with(['user.classroom', 'feedback'])
             ->latest('updated_at')
             ->paginate(10);

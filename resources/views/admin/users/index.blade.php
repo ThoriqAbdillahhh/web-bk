@@ -36,7 +36,10 @@
                                 </span>
                             </div>
                             <p class="text-sm text-stone-500">{{ $u->email }}</p>
-                            <p class="text-xs text-stone-400">Panggilan: {{ $u->nickname ?? '-' }} &bull; Kelas: {{ $u->classroom?->name ?? '-' }}</p>
+                            <p class="text-xs text-stone-400">
+                                Panggilan: {{ $u->nickname ?? '-' }} &bull;
+                                Kelas: {{ $u->classroom?->name ?? $u->teachingClassroom?->name ?? '-' }}
+                            </p>
                         </div>
                         
                         <div class="shrink-0 flex items-center gap-2 border-t md:border-t-0 pt-3 md:pt-0 border-stone-100">

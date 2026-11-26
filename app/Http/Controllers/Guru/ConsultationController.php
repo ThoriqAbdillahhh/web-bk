@@ -12,8 +12,10 @@ class ConsultationController extends Controller
     public function index(Request $request)
     {
         $filter = $request->query('status');
+        $classroomId = $request->user()->teachingClassroom()->value('id');
 
         $consultations = Consultation::with('user.classroom')
+            ->whereHas('user', fn ($query) => $query->where('classroom_id', $classroomId ?? 0))
             ->when(in_array($filter, Consultation::STATUSES), fn ($q) => $q->where('status', $filter))
             ->latest()
             ->paginate(10)
@@ -24,6 +26,12 @@ class ConsultationController extends Controller
 
     public function update(Request $request, Consultation $consultation)
     {
+        $classroomId = $request->user()->teachingClassroom()->value('id');
+        abort_unless(
+            $classroomId && $consultation->user()->where('classroom_id', $classroomId)->exists(),
+            403
+        );
+
         $data = $request->validate([
             'status' => ['required', Rule::in(Consultation::STATUSES)],
         ]);
