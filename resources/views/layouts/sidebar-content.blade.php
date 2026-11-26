@@ -22,13 +22,13 @@
         ];
     } elseif ($user->hasRole('siswa')) {
         $menu = [
-            ['label' => null, 'items' => [
+            ['label' => 'Ruang personal', 'items' => [
                 ['Dashboard', 'siswa.dashboard', 'siswa.dashboard', 'dashboard'],
                 ['Jurnal', 'siswa.journals.index', 'siswa.journals.*', 'jurnal'],
                 ['Ringkasan', 'siswa.progress.index', 'siswa.progress.*', 'ringkasan'],
                 ['Konsultasi', 'siswa.consultations.index', 'siswa.consultations.*', 'konsultasi'],
             ]],
-            ['label' => 'Isi Diriku', 'items' => [
+            ['label' => 'Kenali dirimu', 'items' => [
                 ['Profil Diri', 'siswa.profile.edit', 'siswa.profile.*', 'profil'],
                 ['Kekuatan & Minat', 'siswa.strengths.index', 'siswa.strengths.*', 'kekuatan'],
                 ['Peta Kepribadian', 'siswa.personality.index', 'siswa.personality.*', 'peta'],
@@ -40,17 +40,17 @@
 
 <div class="flex h-full flex-col">
     <!-- Nama aplikasi -->
-    <a href="{{ route('dashboard') }}" class="flex h-16 shrink-0 items-center gap-2.5 border-b border-stone-200 px-5">
-        <span class="flex h-8 w-8 items-center justify-center rounded-md bg-brand-600 text-sm font-bold text-white">P</span>
-        <span class="font-semibold text-stone-900">Pribadi ID</span>
+    <a href="{{ route('dashboard') }}" class="flex h-[68px] shrink-0 items-center gap-2.5 border-b border-[#edf0ec] px-5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#17a496] to-[#087d76] text-sm font-bold text-white shadow-sm shadow-teal-900/15">P</span>
+        <span class="font-bold tracking-tight text-[#173f40]">Pribadi ID</span>
     </a>
 
     <!-- Menu -->
-    <nav class="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+    <nav class="flex-1 space-y-5 overflow-y-auto px-3 py-5">
         @foreach ($menu as $group)
             <div>
                 @if ($group['label'])
-                    <p class="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-stone-400">{{ $group['label'] }}</p>
+                    <p class="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#839a99]">{{ $group['label'] }}</p>
                 @endif
 
                 <ul class="space-y-0.5">
@@ -58,8 +58,8 @@
                         @php $active = request()->routeIs($pattern); @endphp
                         <li>
                             <a href="{{ route($route) }}"
-                               class="flex items-center gap-3 rounded-md px-3 py-2.5 text-base font-medium transition-colors {{ $active ? 'bg-brand-50 text-brand-800' : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900' }}">
-                                <x-icon :name="$icon" class="h-5 w-5 shrink-0 {{ $active ? 'text-brand-600' : 'text-stone-400' }}" />
+                               class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors {{ $active ? 'bg-[#e2f3ef] text-[#087e77]' : 'text-[#385657] hover:bg-[#f3f7f4] hover:text-[#173f40]' }}">
+                                <x-icon :name="$icon" class="h-[18px] w-[18px] shrink-0 {{ $active ? 'text-[#07877f]' : 'text-[#426566]' }}" />
                                 {{ $label }}
                             </a>
                         </li>
@@ -70,23 +70,26 @@
     </nav>
 
     <!-- Akun pengguna -->
-    <div class="shrink-0 border-t border-stone-200 p-3">
-        <div class="px-3 pb-2">
-            <p class="truncate text-sm font-semibold text-stone-800">{{ $user->name }}</p>
-            <p class="text-xs capitalize text-stone-500">{{ $role === 'guru' ? 'Guru BK' : $role }}</p>
+    <div class="shrink-0 border-t border-[#e8ede9] p-3">
+        <div class="mb-2 flex items-center gap-3 px-2 pt-1">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#dcece2] text-xs font-bold text-[#174c4a]">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($user->name, 0, 2)) }}</span>
+            <div class="min-w-0">
+                <p class="truncate text-xs font-bold text-[#173f40]">{{ $user->name }}</p>
+                <p class="text-[11px] capitalize text-[#789091]">{{ $role === 'guru' ? 'Guru BK' : $role }}</p>
+            </div>
         </div>
 
         <a href="{{ route('profile.edit') }}"
-           class="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-stone-600 hover:bg-stone-100">
-            <x-icon name="kunci" class="h-5 w-5 text-stone-400" />
+           class="flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium text-[#496465] hover:bg-[#f3f7f4]">
+            <x-icon name="kunci" class="h-[18px] w-[18px] text-[#547576]" />
             Ganti Password
         </a>
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit"
-                    class="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm text-stone-600 hover:bg-stone-100">
-                <x-icon name="keluar" class="h-5 w-5 text-stone-400" />
+                    class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium text-[#496465] hover:bg-[#f3f7f4]">
+                <x-icon name="keluar" class="h-[18px] w-[18px] text-[#547576]" />
                 Keluar
             </button>
         </form>

@@ -1,108 +1,148 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <h2 class="font-bold text-2xl text-stone-900 leading-tight">
-                    {{ __('Ringkasan Perkembangan') }}
-                </h2>
+                <p class="mb-2 text-xs font-medium text-[#718a89]">Ruang personal <span class="px-1.5 text-[#b0bfba]">/</span> Ringkasan</p>
+                <h1 class="text-2xl font-bold tracking-tight text-[#153f40] sm:text-[28px]">Ringkasan perkembangan</h1>
+                <p class="mt-1 text-sm text-[#668080]">Setiap cerita membantumu mengenal diri sedikit lebih baik.</p>
             </div>
-            {{-- Tombol Cetak (Otomatis hilang saat di-print berkat class print:hidden di layout) --}}
-            <button onclick="window.print()" class="inline-flex items-center gap-2 bg-[#2b8577] hover:bg-[#246c62] text-white font-semibold px-4 py-2.5 rounded-lg transition-colors shadow-sm text-sm print:hidden">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            <button onclick="window.print()" class="inline-flex items-center justify-center gap-2 rounded-lg border border-[#168b82] bg-white px-4 py-2 text-sm font-semibold text-[#168b82] transition hover:bg-[#eff8f4] focus:outline-none focus:ring-2 focus:ring-[#168b82] print:hidden">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 14h12v7H6z"/></svg>
                 Cetak / Simpan PDF
             </button>
         </div>
     </x-slot>
 
-    <div class="max-w-5xl mx-auto mt-2 space-y-4 print:mt-0">
-        
-        {{-- Baris 1: Kartu Nama --}}
-        <div class="bg-[#f3e8ff] rounded-2xl p-6 sm:p-8 flex flex-col justify-center border border-purple-100">
-            <h3 class="text-xl font-bold text-stone-900">{{ Auth::user()->name ?? 'siswabaru' }}</h3>
-            <p class="text-stone-700 mt-1">Kelas X-2</p> {{-- Nanti bisa diganti $student->classroom->name --}}
-        </div>
-
-        {{-- Baris 2: Kekuatan & Minat --}}
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {{-- Kekuatan --}}
-            <div class="bg-[#ffedd5] rounded-2xl p-6 border border-orange-100">
-                <h4 class="font-bold text-stone-800 mb-2">Kekuatan</h4>
-                <ul class="list-disc list-inside text-stone-800 space-y-1 text-sm">
-                    <li>aku pro bikin website</li>
-                </ul>
-            </div>
-            {{-- Minat --}}
-            <div class="bg-[#ecfccb] rounded-2xl p-6 border border-lime-200">
-                <h4 class="font-bold text-stone-800 mb-2">Minat</h4>
-                <ul class="list-disc list-inside text-stone-800 space-y-1 text-sm">
-                    <li>aku juga suka gambar</li>
-                </ul>
-            </div>
-        </div>
-
-        {{-- Baris 3: Nilai Hidup & Peta Kepribadian --}}
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {{-- Nilai Hidup --}}
-            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex items-center gap-4">
-                <div class="p-3 bg-[#f0fdfa] text-[#0f766e] rounded-xl shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+    <div class="space-y-4 print:space-y-3">
+        <section class="relative isolate overflow-hidden rounded-xl border border-[#dcebe3] bg-gradient-to-r from-[#e7f2eb] to-[#e9f3ee] px-5 py-5 sm:px-7">
+            <div class="relative z-10 flex items-center gap-4 sm:gap-5">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#c9ddc9] text-2xl font-bold text-[#174846] sm:h-[68px] sm:w-[68px]">
+                    {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($user->name, 0, 2)) }}
                 </div>
                 <div>
-                    <p class="text-xs font-medium text-stone-500">Nilai yang kuanggap penting</p>
-                    <p class="text-base font-bold text-stone-900 mt-0.5">Keluarga</p>
+                    <h2 class="text-lg font-bold text-[#174846] sm:text-xl">{{ $user->name }}</h2>
+                    <span class="mt-1 inline-flex rounded-full bg-[#d5ece6] px-3 py-1 text-[11px] font-semibold text-[#34766e]">{{ $user->classroom?->name ?? 'Kelas belum diatur' }}</span>
+                    <p class="mt-2 text-xs text-[#587876]">Ini ceritamu, bukan penilaian tentang dirimu.</p>
                 </div>
             </div>
+            <div class="pointer-events-none absolute -right-8 -top-20 h-56 w-56 rounded-full border-[18px] border-white/25"></div>
+            <div class="pointer-events-none absolute -right-14 -top-12 h-44 w-44 rounded-full border-[14px] border-[#cadfc9]/45"></div>
+            <svg class="pointer-events-none absolute bottom-0 right-12 hidden h-32 w-32 text-[#609371] sm:block" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                <path d="M18 118C45 91 56 60 66 15M47 75C29 70 20 59 17 44C34 44 47 53 53 66M61 49C57 32 61 19 72 8C83 23 82 40 71 55M35 96C20 92 11 82 8 69C24 68 36 76 41 87M71 30C84 20 96 18 110 21C102 35 89 41 74 40" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M63 53 70 55M51 67l7 3M41 88l7 3" stroke="#9CBF9D" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </section>
 
-            {{-- Peta Kepribadian --}}
-            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
-                    <div class="p-3 bg-[#f5f3ff] text-[#6d28d9] rounded-xl shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+        <section class="grid gap-4 md:grid-cols-2">
+            <article class="rounded-xl border border-[#eee5cb] bg-[#fff7e5] p-5 sm:p-6">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#f9e7b5] text-[#52796e]">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3m15.36-6.36L5.64 18.36m12.72 0L5.64 5.64"/></svg>
+                    </span>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#668080]">Kekuatan</p>
+                </div>
+                @forelse ($kekuatan as $strength)
+                    <div class="{{ $loop->first ? 'mt-3' : 'mt-3 border-t border-[#eee5cb] pt-3' }}">
+                        <h3 class="text-base font-bold text-[#234d4b]">{{ $strength->title }}</h3>
+                        @if ($strength->example)<p class="mt-1 text-xs leading-5 text-[#617b78]">{{ $strength->example }}</p>@endif
+                    </div>
+                @empty
+                    <p class="mt-3 text-sm text-[#748a85]">Belum ada kekuatan yang dicatat.</p>
+                @endforelse
+            </article>
+
+            <article class="rounded-xl border border-[#e7e1f1] bg-[#f4f0fa] p-5 sm:p-6">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#e6def7] text-[#7468b5]">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15.5 5.5 3 3M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/></svg>
+                    </span>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#668080]">Minat</p>
+                </div>
+                @forelse ($minat as $interest)
+                    <div class="{{ $loop->first ? 'mt-3' : 'mt-3 border-t border-[#e7e1f1] pt-3' }}">
+                        <h3 class="text-base font-bold text-[#234d4b]">{{ $interest->title }}</h3>
+                        @if ($interest->example)<p class="mt-1 text-xs leading-5 text-[#617b78]">{{ $interest->example }}</p>@endif
+                    </div>
+                @empty
+                    <p class="mt-3 text-sm text-[#748a85]">Belum ada minat yang dicatat.</p>
+                @endforelse
+            </article>
+        </section>
+
+        <section class="grid gap-4 md:grid-cols-2">
+            <article class="flex items-center gap-4 rounded-xl border border-[#e2e8e4] bg-white p-4 shadow-[0_2px_10px_rgba(27,71,65,0.03)] sm:p-5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e6f1eb] text-[#3d756c]">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25c-1.4-1.1-3.1-1.75-5-1.75-1.1 0-2.1.2-3 .55v13.2c.9-.35 1.9-.55 3-.55 1.9 0 3.6.65 5 1.75m0-13.2c1.4-1.1 3.1-1.75 5-1.75 1.1 0 2.1.2 3 .55v13.2c-.9-.35-1.9-.55-3-.55-1.9 0-3.6.65-5 1.75m0-13.2v13.2"/></svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-xs text-[#718888]">Nilai yang kuanggap penting</p>
+                    @forelse ($nilai as $value)
+                        <span class="mt-1 inline-flex rounded-full bg-[#eff5f1] px-2.5 py-1 text-sm font-bold text-[#234d4b]">{{ $value }}</span>
+                    @empty
+                        <p class="mt-1 text-sm font-semibold text-[#829493]">Belum diisi</p>
+                    @endforelse
+                </div>
+            </article>
+
+            <article class="flex items-center justify-between gap-3 rounded-xl border border-[#e2e8e4] bg-white p-4 shadow-[0_2px_10px_rgba(27,71,65,0.03)] sm:p-5">
+                <div class="flex min-w-0 items-center gap-4">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eeeafb] text-[#766cc0]">
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m14.8 9.2-2.1 4.2-4.1 1.4 2.1-4.2 4.1-1.4Z"/></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-stone-500">Peta Kepribadian</p>
-                        <p class="text-base font-bold text-stone-900 mt-0.5">Sudah diisi</p>
+                        <p class="text-xs text-[#718888]">Peta kepribadian</p>
+                        <p class="mt-1 text-sm font-bold text-[#234d4b]">{{ $hasMap ? 'Sudah diisi' : 'Belum diisi' }}</p>
                     </div>
                 </div>
-                <a href="{{ route('siswa.personality.index') ?? '#' }}" class="text-xs font-bold bg-[#2b8577] hover:bg-[#246c62] text-white px-3 py-2 rounded-lg transition-colors">Buka link</a>
-            </div>
-        </div>
+                <a href="{{ route('siswa.personality.index') }}" class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#168b82] px-3 py-2 text-xs font-semibold text-[#168b82] transition hover:bg-[#eff8f4]">
+                    Buka hasil <span aria-hidden="true">→</span>
+                </a>
+            </article>
+        </section>
 
-        {{-- Baris 4: Perjalanan Mingguan (Jurnal) --}}
-        <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-            <h3 class="text-xl font-bold text-stone-900">Perjalanan dari Minggu ke Minggu</h3>
-            <p class="text-sm text-stone-600 mt-1 mb-6">1 jurnal tertulis. Ini catatan perkembanganmu, bukan penilaian.</p>
-
-            <div class="space-y-6 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-stone-200 before:to-transparent">
-                
-                {{-- Item Timeline 1 --}}
-                <div class="relative flex items-start gap-4">
-                    {{-- Dot --}}
-                    <div class="flex items-center justify-center w-5 h-5 rounded-full bg-stone-200 z-10 shrink-0 mt-1">
-                        <div class="w-2 h-2 rounded-full bg-stone-500"></div>
-                    </div>
-                    {{-- Konten --}}
-                    <div>
-                        <h4 class="font-bold text-stone-900">Minggu ke-1</h4>
-                        <ul class="mt-2 space-y-3">
-                            <li class="text-sm text-stone-700">
-                                <span class="block font-semibold">Yang kupelajari tentang diriku</span>
-                                <span class="text-stone-500">saya mendapat ilmu komputer baru</span>
-                            </li>
-                            <li class="text-sm text-stone-700">
-                                <span class="block font-semibold">Langkah berikutnya</span>
-                                <span class="text-stone-500">saya mau tidur</span>
-                            </li>
-                            <li class="text-sm text-stone-700">
-                                <span class="block font-semibold">Umpan balik guru BK</span>
-                                <span class="text-stone-500">jos</span>
-                            </li>
-                        </ul>
-                    </div>
+        <section class="rounded-xl border border-[#e2e8e4] bg-white p-5 shadow-[0_2px_10px_rgba(27,71,65,0.03)] sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-bold text-[#174846]">Perjalanan dari minggu ke minggu</h2>
+                    <p class="mt-1 text-xs text-[#718888]">{{ $journals->count() }} catatan tertulis. Ini catatan perkembanganmu, bukan penilaian.</p>
                 </div>
-
+                <a href="{{ route('siswa.journals.index') }}" class="text-xs font-semibold text-[#168b82] hover:text-[#075e59] print:hidden">Lihat jurnal <span aria-hidden="true">→</span></a>
             </div>
-        </div>
 
+            @forelse ($journals as $journal)
+                <article class="mt-5 border-t border-[#edf0ec] pt-4 first:border-0 first:pt-0">
+                    <div class="grid gap-4 sm:grid-cols-[120px_1fr_1fr] sm:divide-x sm:divide-[#e5ebe7]">
+                        <div class="flex items-start gap-3">
+                            <span class="mt-1 flex h-3 w-3 shrink-0 rounded-full bg-[#15978b] ring-4 ring-[#e3f2ed]"></span>
+                            <div>
+                                <h3 class="text-xs font-bold text-[#214b4b]">Minggu ke-{{ $journal->week_no }}</h3>
+                                <p class="mt-1 text-[11px] text-[#829493]">{{ $journal->created_at->translatedFormat('F Y') }}</p>
+                            </div>
+                        </div>
+                        <div class="sm:px-5">
+                            <h4 class="text-[11px] font-bold text-[#345b57]">Yang kupelajari</h4>
+                            <p class="mt-1 text-xs leading-5 text-[#668080]">{{ $journal->q1 }}</p>
+                        </div>
+                        <div class="sm:px-5">
+                            <h4 class="text-[11px] font-bold text-[#345b57]">Langkah berikutnya</h4>
+                            <p class="mt-1 text-xs leading-5 text-[#668080]">{{ $journal->q3 }}</p>
+                            @if ($journal->feedback)
+                                <div class="mt-3 rounded-lg bg-[#edf7f3] p-3">
+                                    <h4 class="text-[11px] font-bold text-[#345b57]">Umpan balik guru BK</h4>
+                                    <p class="mt-1 text-xs leading-5 text-[#668080]">{{ $journal->feedback->content }}</p>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </article>
+            @empty
+                <div class="mt-4 rounded-lg bg-[#f5f8f5] px-4 py-5 text-center">
+                    <p class="text-sm font-semibold text-[#476866]">Perjalananmu dimulai dari cerita pertama.</p>
+                    <a href="{{ route('siswa.journals.create') }}" class="mt-2 inline-flex text-xs font-semibold text-[#168b82] hover:text-[#075e59]">Tulis jurnal <span class="ml-1" aria-hidden="true">→</span></a>
+                </div>
+            @endforelse
+        </section>
+
+        <p class="border-t border-[#e4e9e5] pt-4 text-center text-[11px] text-[#8a9b98] print:hidden">Tumbuh tidak harus terburu-buru.</p>
     </div>
 </x-app-layout>

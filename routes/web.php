@@ -4,7 +4,8 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/login');
+// Route::redirect('/', '/login');
+Route::view('/', 'welcome')->name('home');
 
 Route::get('/dashboard', function () {
     $user = auth()->user();

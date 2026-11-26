@@ -12,26 +12,26 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-[#faf9f6] text-stone-800">
-        <div x-data="{ open: false }" class="min-h-screen lg:pl-64 print:pl-0">
+    <body class="font-sans antialiased bg-[#f7f8f4] text-[#173f40]">
+        <div x-data="{ open: false }" class="min-h-screen lg:pl-56 print:pl-0">
             @include('layouts.navigation')
 
             <!-- Top bar (ponsel) -->
-            <div class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-stone-200 bg-white px-4 lg:hidden print:hidden">
+            <div class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-[#e4e9e5] bg-white/95 px-4 backdrop-blur lg:hidden print:hidden">
                 <button type="button" @click="open = true"
-                        class="-ml-1 rounded-md p-2 text-stone-600 hover:bg-stone-100" aria-label="Buka menu">
+                        class="-ml-1 rounded-lg p-2 text-[#315d5d] hover:bg-[#eff5f1]" aria-label="Buka menu">
                     <x-icon name="menu" class="h-6 w-6" />
                 </button>
-                <span class="font-semibold text-stone-900">Pribadi ID</span>
+                <span class="font-semibold text-[#163f40]">Pribadi ID</span>
             </div>
 
             @isset($header)
-                <header class="border-b border-stone-200 bg-white">
-                    <div class="px-4 py-5 sm:px-6 lg:px-8">{{ $header }}</div>
+                <header>
+                    <div class="mx-auto max-w-[1180px] px-4 pt-6 sm:px-6 lg:px-8">{{ $header }}</div>
                 </header>
             @endisset
 
-            <main class="px-4 sm:px-0">{{ $slot }}</main>
+            <main class="mx-auto max-w-[1180px] px-4 pb-10 pt-5 sm:px-6 lg:px-8 print:px-0">{{ $slot }}</main>
         </div>
     </body>
 </html>
