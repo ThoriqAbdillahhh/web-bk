@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <h2 class="font-bold text-3xl text-stone-900 leading-tight">
+            <p class="mb-2 text-xs font-medium text-[#718a89]">Ruang personal <span class="px-1.5 text-[#b0bfba]">/</span> Konsultasi</p>
+            <h2 class="font-bold text-2xl text-[#153f40] leading-tight sm:text-[28px]">
                 {{ __('Kamu tidak harus sendiri.') }}
             </h2>
-            <p class="text-sm font-semibold text-stone-500 mt-1">Konsultasi</p>
-            <p class="text-base text-stone-600 mt-2">Mari kita bicarakan apa yang ada di pikiranmu.</p>
+            <p class="mt-1 text-sm text-[#668080]">Mari kita bicarakan apa yang ada di pikiranmu.</p>
         </div>
     </x-slot>
 
@@ -15,27 +15,27 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             
             {{-- Kolom Kiri: Form Pengajuan --}}
-            <div class="bg-white border border-stone-200 rounded-2xl shadow-sm p-6 sm:p-8">
-                <h3 class="text-xl font-bold text-stone-900 mb-5">Ajukan konsultasi</h3>
+            <div class="rounded-2xl border border-[#e2e9e3] bg-white p-5 shadow-[0_2px_10px_rgba(27,71,65,0.03)] sm:p-8">
+                <h3 class="mb-5 text-lg font-bold text-[#174846]">Ajukan konsultasi</h3>
                 
                 <form action="#" method="POST" class="space-y-5">
                     @csrf
                     <div>
-                        <label for="topic" class="block text-sm font-semibold text-stone-700 mb-2">Topik yang ingin dibicarakan</label>
+                        <label for="topic" class="mb-2 block text-sm font-semibold text-[#315d5d]">Topik yang ingin dibicarakan</label>
                         <textarea id="topic" name="topic" rows="4" required
-                            class="w-full rounded-xl border-stone-200 bg-stone-50 text-base shadow-sm focus:border-[#2b8577] focus:ring-[#2b8577] placeholder-stone-400"
+                            class="w-full rounded-xl border-[#d7e2dc] bg-[#f7f8f4] text-sm shadow-sm focus:border-[#168b82] focus:ring-[#168b82] placeholder-[#91a09e]"
                             placeholder="Apa yang ingin kamu ceritakan?"></textarea>
-                        <p class="text-xs text-stone-500 mt-2">Permintaan ini hanya bisa dilihat oleh guru BK.</p>
+                        <p class="mt-2 text-xs text-[#718a89]">Permintaan ini hanya bisa dilihat oleh guru BK.</p>
                     </div>
                     
-                    <button type="submit" class="inline-flex justify-center items-center bg-[#2b8577] hover:bg-[#246c62] text-white font-semibold px-6 py-2.5 rounded-lg transition-colors shadow-sm text-sm">
+                    <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-[#0f9187] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#087b74] focus:outline-none focus:ring-2 focus:ring-[#168b82] focus:ring-offset-2">
                         Ajukan Konsultasi
                     </button>
                 </form>
             </div>
 
             {{-- Kolom Kanan: Ilustrasi & Privasi --}}
-            <div class="bg-[#faf9f6] border border-stone-200 rounded-2xl shadow-sm relative overflow-hidden flex flex-col items-center justify-center p-8 text-center min-h-[300px]">
+            <div class="relative flex min-h-[300px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#e2e9e3] bg-[#f2f8f4] p-8 text-center shadow-[0_2px_10px_rgba(27,71,65,0.03)]">
                 {{-- Background Ilustrasi Daun Besar (Diperbesar) --}}
                 <div class="absolute inset-0 opacity-40 pointer-events-none flex items-center justify-center">
                     <x-leaf-decoration class="w-[120%] h-[120%] max-w-none" />
@@ -43,11 +43,11 @@
 
                 {{-- Ikon Kecil Tengah --}}
                 <div class="relative z-10 bg-white p-3 rounded-full shadow-sm mb-4">
-                    <svg class="w-8 h-8 text-[#2b8577]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <svg class="w-8 h-8 text-[#168b82]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                 </div>
 
-                <h4 class="relative z-10 text-lg font-bold text-stone-800">Privasi Anda terjaga bersama guru BK.</h4>
-                <p class="relative z-10 text-stone-600 mt-2 text-sm">Ceritakan dengan aman.</p>
+                <h4 class="relative z-10 text-lg font-bold text-[#174846]">Privasi kamu dijaga bersama guru BK.</h4>
+                <p class="relative z-10 mt-2 text-sm text-[#5f7979]">Ceritakan dengan aman.</p>
             </div>
         </div>
 

@@ -53,13 +53,13 @@
                 
                 @csrf
                 <textarea id="content" name="content" rows="4" required
-                          class="block w-full rounded-xl border-stone-200 bg-white shadow-sm focus:border-[#2b8577] focus:ring-[#2b8577] text-sm placeholder-stone-400"
+                          class="block w-full rounded-xl border-[#d7e2dc] bg-white text-sm shadow-sm placeholder-[#91a09e] focus:border-[#168b82] focus:ring-[#168b82]"
                           placeholder="Tulis umpan balikmu di sini...">{{ old('content', $journal->feedback?->content) }}</textarea>
                 <x-input-error :messages="$errors->get('content')" class="mt-2" />
 
                 <div class="mt-4 flex items-center justify-between">
                     <a href="{{ route('guru.journals.index') }}" class="text-sm font-medium text-stone-500 hover:text-stone-800">Batal</a>
-                    <button type="submit" class="bg-[#2b8577] hover:bg-[#246c62] text-white font-semibold px-6 py-2.5 rounded-lg transition-colors shadow-sm text-sm">
+                    <button type="submit" class="rounded-lg bg-[#0f9187] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#087b74] focus:outline-none focus:ring-2 focus:ring-[#168b82] focus:ring-offset-2">
                         Simpan Umpan Balik
                     </button>
                 </div>

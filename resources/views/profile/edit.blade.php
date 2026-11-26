@@ -2,22 +2,18 @@
 
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
+        <div>
+            <p class="mb-2 text-xs font-medium text-[#718a89]">Akun <span class="px-1.5 text-[#b0bfba]">/</span> Keamanan</p>
+            <h1 class="text-2xl font-bold tracking-tight text-[#153f40] sm:text-[28px]">Ganti password</h1>
+            <p class="mt-1 text-sm text-[#668080]">Gunakan password yang kuat dan tidak mudah ditebak.</p>
+        </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+    <div class="mx-auto max-w-3xl">
+            <div class="rounded-2xl border border-[#e2e9e3] bg-white p-5 shadow-[0_2px_10px_rgba(27,71,65,0.03)] sm:p-8">
                 <div class="max-w-xl">
                     @include('profile.partials.update-password-form')
                 </div>
             </div>
-
-            
-        </div>
     </div>
 </x-app-layout>

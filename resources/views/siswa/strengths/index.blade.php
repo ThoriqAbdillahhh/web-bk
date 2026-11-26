@@ -75,7 +75,7 @@
                         
                         {{-- Contoh Item Minat --}}
                         <div class="space-y-3">
-                            <div class="bg-[#f5f3ff] border border-purple-100 rounded-xl p-4 relative group">
+                            <div class="bg-[#f0f7f2] border border-[#dcebe3] rounded-xl p-4 relative group">
                                 <div class="flex justify-between items-start">
                                     <div>
                                         <p class="font-bold text-stone-800">aku juga suka gambar</p>
@@ -95,10 +95,10 @@
                     <form action="#" method="POST" class="space-y-4">
                         @csrf
                         <div>
-                            <x-text-input id="interest_name" name="name" type="text" class="w-full bg-stone-50" placeholder="Misal: Aku suka menggambar" required />
+                            <x-text-input id="interest_name" name="name" type="text" class="w-full rounded-xl border-[#d7e2dc] bg-[#f7f8f4] text-sm focus:border-[#168b82] focus:ring-[#168b82]" placeholder="Misal: Aku suka menggambar" required />
                         </div>
                         <div>
-                            <textarea name="experience" rows="3" class="w-full rounded-md border-stone-300 bg-stone-50 text-base shadow-sm focus:border-brand-500 focus:ring-brand-500" placeholder="Contoh pengalaman nyata (boleh kosong)"></textarea>
+                            <textarea name="experience" rows="3" class="w-full rounded-xl border-[#d7e2dc] bg-[#f7f8f4] text-sm shadow-sm focus:border-[#168b82] focus:ring-[#168b82]" placeholder="Contoh pengalaman nyata (boleh kosong)"></textarea>
                         </div>
                         <button type="submit" class="w-full bg-[#2b8577] hover:bg-[#246c62] text-white font-semibold py-2.5 rounded-lg transition-colors shadow-sm">
                             Simpan

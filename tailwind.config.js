@@ -16,16 +16,16 @@ export default {
         },
             colors: {
                 brand: {
-                    50:  '#f2fbf9', // Background sangat muda (untuk kartu/ikon)
+                    50:  '#f2fbf9',
                     100: '#e0f5f0',
                     200: '#c2eae2',
                     300: '#93d7ca',
                     400: '#5fbdae',
-                    500: '#3ba393', // Warna utama (lebih cerah & modern)
-                    600: '#2b8577', // Hover state
-                    700: '#246c62',
-                    800: '#21564f',
-                    900: '#1e4842',
+                    500: '#168b82',
+                    600: '#0f9187',
+                    700: '#087b74',
+                    800: '#075e59',
+                    900: '#174846',
             },
         },
     },

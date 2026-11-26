@@ -2,10 +2,11 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
+                <p class="mb-2 text-xs font-medium text-[#718a89]">Kenali dirimu <span class="px-1.5 text-[#b0bfba]">/</span> Profil diri</p>
                 <h2 class="font-bold text-2xl text-stone-900 leading-tight">
                     {{ __('Profil Diri') }}
                 </h2>
-                <p class="text-sm text-stone-500 mt-1">Kenali dirimu, mulai dari ceritamu.</p>
+                <p class="text-sm text-[#668080] mt-1">Kenali dirimu, mulai dari ceritamu.</p>
             </div>
             <div class="text-sm font-medium text-stone-600 bg-white px-4 py-2 rounded-lg border border-stone-200 shadow-sm">
                 {{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}
@@ -17,15 +18,15 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             
             {{-- Kolom Kiri: Form --}}
-            <div class="lg:col-span-2 bg-white border border-stone-200 rounded-2xl shadow-sm p-6 sm:p-8">
+            <div class="lg:col-span-2 rounded-2xl border border-[#e2e9e3] bg-white p-5 shadow-[0_2px_10px_rgba(27,71,65,0.03)] sm:p-8">
                 @if (session('success'))
-                    <div class="mb-6 rounded bg-green-100 px-4 py-2 text-green-800">
+                    <div class="mb-6 rounded-xl border border-[#cce7dc] bg-[#e8f5ee] px-4 py-3 text-sm font-medium text-[#27685e]">
                         {{ session('success') }}
                     </div>
                 @endif
 
                 @if ($errors->any())
-                    <div class="mb-6 rounded bg-red-100 px-4 py-2 text-red-800">
+                    <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                         Profil belum dapat disimpan. Periksa kembali isianmu.
                     </div>
                 @endif
@@ -36,25 +37,25 @@
 
                     {{-- Kelas (Readonly) --}}
                     <div>
-                        <label class="block text-sm font-medium text-stone-500 mb-1">Kelas</label>
-                        <p class="text-base font-semibold text-stone-900">{{ $user->classroom?->name ?? '-' }}</p>
+                        <label class="block text-xs font-semibold uppercase tracking-wide text-[#718a89] mb-1">Kelas</label>
+                        <p class="text-base font-semibold text-[#173f40]">{{ $user->classroom?->name ?? '-' }}</p>
                     </div>
 
                     {{-- Nama Panggilan --}}
                     <div>
-                        <label for="nickname" class="block text-sm font-medium text-stone-700 mb-2">Nama Panggilan</label>
-                        <x-text-input id="nickname" name="nickname" type="text" class="w-full bg-stone-50" value="{{ old('nickname', $user->nickname ?? '') }}" required />
+                        <label for="nickname" class="mb-2 block text-sm font-semibold text-[#315d5d]">Nama Panggilan</label>
+                        <x-text-input id="nickname" name="nickname" type="text" class="w-full rounded-xl border-[#d7e2dc] bg-[#f7f8f4] text-sm focus:border-[#168b82] focus:ring-[#168b82]" value="{{ old('nickname', $user->nickname ?? '') }}" required />
                     </div>
 
                     {{-- Tentang Diriku --}}
                     <div>
-                        <label for="bio" class="block text-sm font-medium text-stone-700 mb-2">Tentang Diriku (singkat)</label>
-                        <textarea id="bio" name="bio" rows="5" class="w-full rounded-md border-stone-300 bg-stone-50 text-base shadow-sm focus:border-brand-500 focus:ring-brand-500 placeholder-stone-400" placeholder="Ceritakan hal-hal sederhana tentang dirimu...">{{ old('bio', $user->bio ?? '') }}</textarea>
+                        <label for="bio" class="mb-2 block text-sm font-semibold text-[#315d5d]">Tentang Diriku (singkat)</label>
+                        <textarea id="bio" name="bio" rows="5" class="w-full rounded-xl border-[#d7e2dc] bg-[#f7f8f4] text-sm shadow-sm placeholder-[#91a09e] focus:border-[#168b82] focus:ring-[#168b82]" placeholder="Ceritakan hal-hal sederhana tentang dirimu...">{{ old('bio', $user->bio ?? '') }}</textarea>
                     </div>
 
                     {{-- Tombol Simpan --}}
                     <div>
-                        <button type="submit" class="inline-flex justify-center items-center bg-[#2b8577] hover:bg-[#246c62] text-white font-semibold px-6 py-2.5 rounded-lg transition-colors shadow-sm text-sm">
+                        <button type="submit" class="inline-flex justify-center items-center rounded-lg bg-[#0f9187] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#087b74] focus:outline-none focus:ring-2 focus:ring-[#168b82] focus:ring-offset-2">
                             Simpan
                         </button>
                     </div>
@@ -64,15 +65,15 @@
             {{-- Kolom Kanan: Ilustrasi & Quote --}}
             <div class="space-y-4">
                 {{-- Kotak Ilustrasi Daun --}}
-                <div class="bg-[#faf9f6] border border-stone-200 rounded-2xl shadow-sm relative overflow-hidden h-48">
+                <div class="relative h-48 overflow-hidden rounded-2xl border border-[#e2e9e3] bg-[#f2f8f4] shadow-[0_2px_10px_rgba(27,71,65,0.03)]">
                     <div class="absolute inset-0 opacity-80 pointer-events-none flex items-center justify-center">
                         <x-leaf-decoration class="w-[150%] h-[150%] max-w-none" />
                     </div>
                 </div>
 
                 {{-- Kotak Quote --}}
-                <div class="bg-white border border-stone-200 rounded-2xl shadow-sm p-6 text-center">
-                    <p class="text-base text-stone-800 font-medium leading-relaxed">
+                <div class="rounded-2xl border border-[#e2e9e3] bg-white p-6 text-center shadow-[0_2px_10px_rgba(27,71,65,0.03)]">
+                    <p class="text-base font-medium leading-relaxed text-[#315d5d]">
                         Ceritakan kisahmu dengan kata-katamu sendiri, kami siap mendengarkan.
                     </p>
                 </div>

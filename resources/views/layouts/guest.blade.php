@@ -12,25 +12,27 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-stone-800 antialiased bg-stone-50">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
+    <body class="font-sans text-[#173f40] antialiased bg-[#f7f8f4]">
+        <div class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
+            <div class="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full border-[24px] border-[#e4f0e8]"></div>
+            <div class="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full border-[26px] border-[#e8f1e8]"></div>
             
             {{-- Logo --}}
-            <div>
+            <div class="relative z-10">
                 <a href="/">
-                    <div class="flex items-center gap-2 mb-6">
-                        <span class="flex h-10 w-10 items-center justify-center rounded-md bg-brand-600 text-lg font-bold text-white">P</span>
-                        <span class="text-xl font-bold text-stone-900">Pribadi ID</span>
+                    <div class="mb-6 flex items-center gap-2.5">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#17a496] to-[#087d76] text-lg font-bold text-white shadow-sm shadow-teal-900/15">P</span>
+                        <span class="text-xl font-bold tracking-tight text-[#173f40]">Pribadi ID</span>
                     </div>
                 </a>
             </div>
 
             {{-- Kartu Form --}}
-            <div class="w-full sm:max-w-md mt-6 px-6 py-8 bg-white border border-stone-200 sm:rounded-lg">
+            <div class="relative z-10 mt-2 w-full max-w-md rounded-2xl border border-[#e2e9e3] bg-white px-6 py-8 shadow-[0_12px_36px_rgba(27,71,65,0.07)] sm:px-8">
                 {{ $slot }}
             </div>
             
-            <p class="mt-8 text-sm text-stone-500">&copy; {{ date('Y') }} Pribadi ID.</p>
+            <p class="relative z-10 mt-7 text-sm text-[#718a89]">&copy; {{ date('Y') }} Pribadi ID.</p>
         </div>
     </body>
 </html>
