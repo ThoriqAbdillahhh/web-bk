@@ -10,26 +10,26 @@ export default {
     ],
 
     theme: {
-    extend: {
-        fontFamily: {
-            sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
-        },
+        extend: {
+            fontFamily: {
+                sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
+            },
             colors: {
                 brand: {
-                    50:  '#f2fbf9',
-                    100: '#e0f5f0',
-                    200: '#c2eae2',
-                    300: '#93d7ca',
-                    400: '#5fbdae',
-                    500: '#168b82',
-                    600: '#0f9187',
-                    700: '#087b74',
-                    800: '#075e59',
-                    900: '#174846',
+                    50: '#eff6ff',
+                    100: '#dbeafe',
+                    200: '#bfdbfe',
+                    300: '#93c5fd',
+                    400: '#60a5fa',
+                    500: '#3b82f6',
+                    600: '#2563eb',
+                    700: '#1d4ed8',
+                    800: '#1e40af',
+                    900: '#1e3a8a',
+                },
             },
         },
     },
-},
 
     plugins: [forms],
 };

@@ -65,16 +65,17 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
-## Initial admin account
+## Initial accounts and demo data
 
 Before running `php artisan db:seed`, set these values in your local `.env`:
 
 - `ADMIN_INITIAL_EMAIL`: email for the single initial admin account.
 - `ADMIN_INITIAL_PASSWORD`: at least 16 characters, with uppercase and lowercase letters, a number, and a symbol.
+- `SEED_ACCOUNT_PASSWORD`: a different password meeting the same requirements for seeded teacher and student accounts.
 
-The seeder creates or updates one admin account and the application roles. Other users and classes are created through the admin interface. Password values are never intentionally printed or stored in the repository. If one admin already exists, the seeder updates that account's email and password from the environment rather than creating a second admin; it stops if multiple admins exist or the configured email belongs to a non-admin account.
+The seeder creates three demo classes, one teacher per class, and three students per class. Demo users use the `@dummy.test` domain. Password values are never printed or stored in the repository. The initial admin is created only when no admin exists; rerunning the seeder does not reset an existing admin password. The shared demo-account password is updated from the current environment value.
 
-After setting these values, clear any cached configuration, run migrations, and seed only after confirming the configured database is the intended target:
+After setting these values, clear any cached configuration, run migrations, and seed only after confirming the configured database is the intended development/demo database:
 
 ```sh
 php artisan config:clear

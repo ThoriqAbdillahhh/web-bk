@@ -23,16 +23,16 @@
                 ['kind' => 'minat', 'label' => 'Minat', 'items' => $minat, 'placeholder' => 'Misal: Aku suka menggambar'],
             ] as $section)
                 <section class="space-y-4">
-                    <div class="rounded-2xl border border-[#e2e9e3] bg-white p-5 shadow-[0_2px_10px_rgba(27,71,65,0.03)] sm:p-6">
-                        <h3 class="text-lg font-bold text-[#174846]">{{ $section['label'] }}ku</h3>
+                    <div class="rounded-2xl border border-[#e2e8f0] bg-white p-5 shadow-[0_2px_10px_rgba(27,71,65,0.03)] sm:p-6">
+                        <h3 class="text-lg font-bold text-[#1e3a8a]">{{ $section['label'] }}ku</h3>
                         <div class="mt-4 space-y-3">
                             @forelse ($section['items'] as $item)
-                                <article class="rounded-xl border border-[#dcebe3] bg-[#f2f8f4] p-4">
+                                <article class="rounded-xl border border-[#dbeafe] bg-[#f8fafc] p-4">
                                     <div class="flex items-start justify-between gap-3">
                                         <div>
-                                            <h4 class="text-sm font-bold text-[#234d4b]">{{ $item->title }}</h4>
+                                            <h4 class="text-sm font-bold text-[#1e3a8a]">{{ $item->title }}</h4>
                                             @if ($item->example)
-                                                <p class="mt-1 whitespace-pre-line text-sm leading-5 text-[#5f7979]">{{ $item->example }}</p>
+                                                <p class="mt-1 whitespace-pre-line text-sm leading-5 text-[#475569]">{{ $item->example }}</p>
                                             @endif
                                         </div>
                                         <form method="POST" action="{{ route('siswa.strengths.destroy', $item) }}" onsubmit="return confirm('Hapus catatan ini?')">
@@ -43,32 +43,32 @@
                                     </div>
                                 </article>
                             @empty
-                                <p class="rounded-xl border border-dashed border-[#d8e3dd] px-4 py-6 text-center text-sm text-[#718a89]">
+                                <p class="rounded-xl border border-dashed border-[#cbd5e1] px-4 py-6 text-center text-sm text-[#64748b]">
                                     Belum ada {{ strtolower($section['label']) }} yang dicatat.
                                 </p>
                             @endforelse
                         </div>
                     </div>
 
-                    <form method="POST" action="{{ route('siswa.strengths.store') }}" class="space-y-4 rounded-2xl border border-[#e2e9e3] bg-white p-5 shadow-[0_2px_10px_rgba(27,71,65,0.03)] sm:p-6">
+                    <form method="POST" action="{{ route('siswa.strengths.store') }}" class="space-y-4 rounded-2xl border border-[#e2e8f0] bg-white p-5 shadow-[0_2px_10px_rgba(27,71,65,0.03)] sm:p-6">
                         @csrf
                         <input type="hidden" name="kind" value="{{ $section['kind'] }}">
-                        <h4 class="font-bold text-[#174846]">Tambah {{ strtolower($section['label']) }}</h4>
+                        <h4 class="font-bold text-[#1e3a8a]">Tambah {{ strtolower($section['label']) }}</h4>
                         <div>
-                            <label for="title-{{ $section['kind'] }}" class="mb-1 block text-sm font-semibold text-[#315d5d]">{{ $section['label'] }}</label>
+                            <label for="title-{{ $section['kind'] }}" class="mb-1 block text-sm font-semibold text-[#334155]">{{ $section['label'] }}</label>
                             <input id="title-{{ $section['kind'] }}" name="title" type="text" value="{{ old('title') }}" maxlength="100" required
-                                   class="w-full rounded-xl border-[#d7e2dc] bg-[#f7f8f4] text-sm shadow-sm focus:border-[#168b82] focus:ring-[#168b82]"
+                                   class="w-full rounded-xl border-[#cbd5e1] bg-[#f8fafc] text-sm shadow-sm focus:border-[#2563eb] focus:ring-[#2563eb]"
                                    placeholder="{{ $section['placeholder'] }}">
                             @error('title') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
                         <div>
-                            <label for="example-{{ $section['kind'] }}" class="mb-1 block text-sm font-semibold text-[#315d5d]">Contoh pengalaman nyata <span class="font-normal text-[#718a89]">(boleh kosong)</span></label>
+                            <label for="example-{{ $section['kind'] }}" class="mb-1 block text-sm font-semibold text-[#334155]">Contoh pengalaman nyata <span class="font-normal text-[#64748b]">(boleh kosong)</span></label>
                             <textarea id="example-{{ $section['kind'] }}" name="example" rows="3" maxlength="1000"
-                                      class="w-full rounded-xl border-[#d7e2dc] bg-[#f7f8f4] text-sm shadow-sm focus:border-[#168b82] focus:ring-[#168b82]"
+                                      class="w-full rounded-xl border-[#cbd5e1] bg-[#f8fafc] text-sm shadow-sm focus:border-[#2563eb] focus:ring-[#2563eb]"
                                       placeholder="Ceritakan pengalaman yang menunjukkan hal tersebut.">{{ old('example') }}</textarea>
                             @error('example') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
-                        <button type="submit" class="w-full rounded-lg bg-[#0f9187] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#087b74] focus:outline-none focus:ring-2 focus:ring-[#168b82] focus:ring-offset-2">
+                        <button type="submit" class="w-full rounded-lg bg-[#2563eb] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#2563eb] focus:ring-offset-2">
                             Simpan {{ strtolower($section['label']) }}
                         </button>
                     </form>

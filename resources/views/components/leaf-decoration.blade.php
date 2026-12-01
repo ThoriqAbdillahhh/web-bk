@@ -8,14 +8,14 @@
     </defs>
     
     <!-- Daun Ungu -->
-    <path d="M150 20C160 40 180 50 190 40C185 70 165 80 140 60C145 40 140 30 150 20Z" fill="#C4B5FD" filter="url(#blur-effect)" opacity="0.8"/>
-    <path d="M180 60C190 80 210 90 220 80C215 110 195 120 170 100C175 80 170 70 180 60Z" fill="#C4B5FD" filter="url(#blur-effect)" opacity="0.6"/>
+    <path d="M150 20C160 40 180 50 190 40C185 70 165 80 140 60C145 40 140 30 150 20Z" fill="#bfdbfe" filter="url(#blur-effect)" opacity="0.8"/>
+    <path d="M180 60C190 80 210 90 220 80C215 110 195 120 170 100C175 80 170 70 180 60Z" fill="#bfdbfe" filter="url(#blur-effect)" opacity="0.6"/>
     
     <!-- Daun Hijau Limau -->
-    <path d="M120 10C130 30 140 40 130 60C110 50 100 30 120 10Z" fill="#D9F99D" filter="url(#blur-effect)" opacity="0.9"/>
-    <path d="M190 10C200 15 210 30 200 40C185 35 185 20 190 10Z" fill="#D9F99D" filter="url(#blur-effect)" opacity="0.7"/>
+    <path d="M120 10C130 30 140 40 130 60C110 50 100 30 120 10Z" fill="#93c5fd" filter="url(#blur-effect)" opacity="0.9"/>
+    <path d="M190 10C200 15 210 30 200 40C185 35 185 20 190 10Z" fill="#93c5fd" filter="url(#blur-effect)" opacity="0.7"/>
     
     <!-- Daun Oranye -->
-    <path d="M170 110C180 120 200 120 210 110C210 130 190 140 170 130C165 120 165 115 170 110Z" fill="#FDBA74" filter="url(#blur-effect)" opacity="0.8"/>
-    <path d="M130 80C140 90 150 100 140 110C120 100 120 90 130 80Z" fill="#FDBA74" filter="url(#blur-effect)" opacity="0.6"/>
+    <path d="M170 110C180 120 200 120 210 110C210 130 190 140 170 130C165 120 165 115 170 110Z" fill="#3b82f6" filter="url(#blur-effect)" opacity="0.8"/>
+    <path d="M130 80C140 90 150 100 140 110C120 100 120 90 130 80Z" fill="#3b82f6" filter="url(#blur-effect)" opacity="0.6"/>
 </svg>

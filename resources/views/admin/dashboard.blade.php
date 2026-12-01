@@ -1,61 +1,94 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <h2 class="font-bold text-2xl text-stone-900 leading-tight">
-                    {{ __('Dashboard Admin') }}
-                </h2>
-                <p class="text-sm text-stone-500 mt-1">Ringkasan data sistem Pribadi ID.</p>
+                <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-700">Administrator</p>
+                <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">Dashboard</h1>
+                <p class="mt-1 text-sm text-slate-500">Kelola akun, kelas, dan akses portal sekolah.</p>
             </div>
-            <div class="text-sm font-medium text-stone-600 bg-white px-4 py-2 rounded-lg border border-stone-200 shadow-sm">
-                {{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}
-            </div>
+            <p class="text-xs font-medium text-slate-500">{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}</p>
         </div>
     </x-slot>
 
-    <div class="max-w-6xl mx-auto space-y-6 mt-2">
-        {{-- Hero Card --}}
-        <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden relative min-h-[140px] flex items-center">
-            <div class="absolute -right-4 -top-4 w-56 h-56 opacity-80 pointer-events-none hidden sm:block">
-                <x-leaf-decoration class="w-full h-full" />
+    <div class="space-y-6">
+        <section class="relative isolate overflow-hidden rounded-2xl bg-gradient-to-r from-[#10213b] via-[#173b69] to-[#2563eb] px-6 py-7 text-white shadow-sm sm:px-8 sm:py-8">
+            <img src="{{ asset('images/school-campus.jpg') }}" alt="" class="absolute inset-y-0 right-0 hidden h-full w-[58%] object-cover object-center opacity-20 mix-blend-screen lg:block">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#10213b] via-[#173b69]/95 to-transparent"></div>
+            <div class="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+                <div class="max-w-xl">
+                    <p class="text-xs font-bold uppercase tracking-[0.14em] text-blue-200">Panel pengelolaan</p>
+                    <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Halo, {{ Auth::user()->name }}</h2>
+                    <p class="mt-2 text-sm leading-6 text-blue-100/85">Atur pengguna dan kelas sekolah dari satu tempat.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="{{ route('admin.users.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs font-bold text-blue-900 transition hover:bg-blue-50">
+                        <x-icon name="akun" class="h-4 w-4" /> Tambah akun
+                    </a>
+                    <a href="{{ route('admin.classrooms.create') }}" class="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/20">
+                        <x-icon name="kelas" class="h-4 w-4" /> Tambah kelas
+                    </a>
+                </div>
             </div>
-            <div class="p-6 sm:p-8 relative z-10">
-                <h3 class="text-xl font-bold text-stone-900">Pusat Kendali Admin</h3>
-                <p class="text-sm text-stone-600 mt-1 max-w-md">Kelola akun pengguna, data kelas, dan pantau aktivitas sistem dari sini.</p>
-            </div>
-        </div>
+        </section>
 
-        {{-- Statistik --}}
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div class="bg-white border border-stone-200 p-5 rounded-2xl shadow-sm flex items-center gap-4">
-                <div class="p-3 bg-[#e0f5f0] text-[#2b8577] rounded-xl shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                </div>
+        <section class="grid gap-4 sm:grid-cols-3">
+            <article class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><x-icon name="akun" class="h-6 w-6" /></span>
                 <div>
-                    <p class="text-sm font-medium text-stone-500">Total Siswa</p>
-                    <p class="text-2xl font-bold text-stone-900 mt-0.5">{{ $totalSiswa }}</p>
+                    <p class="text-xs font-semibold text-slate-500">Total siswa</p>
+                    <p class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">{{ $totalSiswa }}</p>
+                </div>
+            </article>
+            <article class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><x-icon name="profil" class="h-6 w-6" /></span>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">Total guru BK</p>
+                    <p class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">{{ $totalGuru }}</p>
+                </div>
+            </article>
+            <article class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700"><x-icon name="kelas" class="h-6 w-6" /></span>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">Total kelas</p>
+                    <p class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">{{ $totalKelas }}</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="grid gap-5 lg:grid-cols-[1.35fr_0.85fr]">
+            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-bold text-slate-900">Akses cepat</h2>
+                        <p class="mt-1 text-xs text-slate-500">Kelola data utama portal.</p>
+                    </div>
+                    <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><x-icon name="dashboard" class="h-5 w-5" /></span>
+                </div>
+                <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                    <a href="{{ route('admin.users.index') }}" class="group flex items-center gap-3 rounded-lg border border-slate-200 p-4 transition hover:border-blue-200 hover:bg-blue-50/60">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-700"><x-icon name="akun" class="h-5 w-5" /></span>
+                        <span class="min-w-0">
+                            <span class="block text-sm font-bold text-slate-800">Data pengguna</span>
+                            <span class="mt-0.5 block text-xs text-slate-500">Lihat dan kelola akun</span>
+                        </span>
+                        <span class="ml-auto text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-600" aria-hidden="true">→</span>
+                    </a>
+                    <a href="{{ route('admin.classrooms.index') }}" class="group flex items-center gap-3 rounded-lg border border-slate-200 p-4 transition hover:border-blue-200 hover:bg-blue-50/60">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-700"><x-icon name="kelas" class="h-5 w-5" /></span>
+                        <span class="min-w-0">
+                            <span class="block text-sm font-bold text-slate-800">Data kelas</span>
+                            <span class="mt-0.5 block text-xs text-slate-500">Atur kelas dan guru BK</span>
+                        </span>
+                        <span class="ml-auto text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-600" aria-hidden="true">→</span>
+                    </a>
                 </div>
             </div>
 
-            <div class="bg-white border border-stone-200 p-5 rounded-2xl shadow-sm flex items-center gap-4">
-                <div class="p-3 bg-[#f5f3ff] text-[#6d28d9] rounded-xl shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                </div>
-                <div>
-                    <p class="text-sm font-medium text-stone-500">Total Guru BK</p>
-                    <p class="text-2xl font-bold text-stone-900 mt-0.5">{{ $totalGuru }}</p>
-                </div>
-            </div>
-
-            <div class="bg-white border border-stone-200 p-5 rounded-2xl shadow-sm flex items-center gap-4">
-                <div class="p-3 bg-[#ffedd5] text-[#c2410c] rounded-xl shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                </div>
-                <div>
-                    <p class="text-sm font-medium text-stone-500">Total Kelas</p>
-                    <p class="text-2xl font-bold text-stone-900 mt-0.5">{{ $totalKelas }}</p>
-                </div>
-            </div>
-        </div>
+            <aside class="rounded-xl border border-blue-100 bg-blue-50 p-5 sm:p-6">
+                <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-700">Langkah pengaturan</p>
+                <h2 class="mt-2 text-lg font-bold text-slate-900">Siapkan ruang sekolah</h2>
+                <p class="mt-2 text-sm leading-6 text-slate-600">Buat akun guru BK, tambahkan kelas, lalu tetapkan guru pendamping melalui pengaturan kelas.</p>
+            </aside>
+        </section>
     </div>
 </x-app-layout>

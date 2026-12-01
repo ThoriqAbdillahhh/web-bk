@@ -12,27 +12,20 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-[#173f40] antialiased bg-[#f7f8f4]">
-        <div class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
-            <div class="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full border-[24px] border-[#e4f0e8]"></div>
-            <div class="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full border-[26px] border-[#e8f1e8]"></div>
-            
-            {{-- Logo --}}
-            <div class="relative z-10">
-                <a href="/">
-                    <div class="mb-6 flex items-center gap-2.5">
-                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#17a496] to-[#087d76] text-lg font-bold text-white shadow-sm shadow-teal-900/15">P</span>
-                        <span class="text-xl font-bold tracking-tight text-[#173f40]">Pribadi ID</span>
-                    </div>
-                </a>
-            </div>
+    <body class="font-sans text-slate-900 antialiased">
+        <main class="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
+            <img src="{{ asset('images/school-campus.jpg') }}" alt="" class="absolute inset-0 h-full w-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#0b1d38]/85 via-[#102b55]/75 to-[#1d4ed8]/65"></div>
+            <div class="absolute inset-0 bg-slate-950/10 backdrop-blur-[2px]"></div>
 
-            {{-- Kartu Form --}}
-            <div class="relative z-10 mt-2 w-full max-w-md rounded-2xl border border-[#e2e9e3] bg-white px-6 py-8 shadow-[0_12px_36px_rgba(27,71,65,0.07)] sm:px-8">
+            <section class="relative z-10 w-full max-w-[420px] rounded-2xl border border-white/70 bg-white px-6 py-6 shadow-[0_30px_90px_rgba(4,20,45,0.35)] sm:px-8 sm:py-7">
+                <div class="mb-4 text-center">
+                    <a href="{{ route('home') }}" class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-700 text-xl font-extrabold text-white shadow-lg shadow-blue-900/20">P</a>
+                    <h1 class="mt-2 text-lg font-extrabold tracking-tight text-slate-900">Pribadi ID</h1>
+                    <p class="mt-1 text-xs font-medium text-slate-500">Portal Bimbingan Konseling</p>
+                </div>
                 {{ $slot }}
-            </div>
-            
-            <p class="relative z-10 mt-7 text-sm text-[#718a89]">&copy; {{ date('Y') }} Pribadi ID.</p>
-        </div>
+            </section>
+        </main>
     </body>
 </html>

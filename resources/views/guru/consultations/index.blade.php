@@ -10,9 +10,9 @@
 
         {{-- Filter Tab --}}
         <div class="flex items-center gap-2 overflow-x-auto pb-1">
-            <a href="{{ route('guru.consultations.index') }}" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors {{ !$filter ? 'bg-[#2b8577] text-white shadow-sm' : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-50' }}">Semua</a>
+            <a href="{{ route('guru.consultations.index') }}" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors {{ !$filter ? 'bg-[#2563eb] text-white shadow-sm' : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-50' }}">Semua</a>
             @foreach (\App\Models\Consultation::STATUSES as $s)
-                <a href="{{ route('guru.consultations.index', ['status' => $s]) }}" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors capitalize {{ $filter === $s ? 'bg-[#2b8577] text-white shadow-sm' : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-50' }}">{{ $s }}</a>
+                <a href="{{ route('guru.consultations.index', ['status' => $s]) }}" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors capitalize {{ $filter === $s ? 'bg-[#2563eb] text-white shadow-sm' : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-50' }}">{{ $s }}</a>
             @endforeach
         </div>
 
@@ -26,7 +26,7 @@
                                 <span class="text-xs font-semibold bg-stone-100 text-stone-600 px-2 py-0.5 rounded">{{ $c->user->classroom?->name ?? '-' }}</span>
                             </div>
                             <p class="text-sm font-medium text-stone-500">{{ $c->created_at->format('d M Y') }}</p>
-                            <div class="bg-[#faf9f6] border border-stone-200/60 p-3 rounded-lg mt-2">
+                            <div class="bg-[#f1f5f9] border border-stone-200/60 p-3 rounded-lg mt-2">
                                 <p class="text-sm text-stone-700 italic">"{{ $c->topic }}"</p>
                             </div>
                         </div>
